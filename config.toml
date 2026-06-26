@@ -1,0 +1,42 @@
+[server]
+host = "0.0.0.0"
+port = 5057
+# When true, both HTTP (port) and HTTPS (ssl_port) are served simultaneously without redirects.
+ssl_enabled = true
+ssl_port = 1443
+ssl_cert_path = "cer/100x.fun.pem"
+ssl_key_path = "cer/100x.fun.key"
+
+[api]
+base_path = "/api"
+version = "v1"
+
+[logging]
+level = "info"
+format = "json"
+
+[swagger]
+enabled = true
+path = "/swagger-ui"
+title = "100x Suffix Generator API"
+description = "RESTful API server for PetAddr project with layered architecture"
+version = "1.0.0"
+
+[suffix_generator]
+# Number of addresses to pre-generate per suffix
+pool_size = 500
+# Number of addresses generated per batch
+batch_size = 3
+# Path to the sled database
+db_path = "./data/suffix_addresses.db"
+# List of suffixes to pre-generate; add or remove freely
+suffixes = ["1oo", "2oo"]
+
+# ===== CPU throttle (VM-friendly) =====
+# Milliseconds to sleep after each successfully generated address.
+# Prevents the background generator from pegging the CPU. 0 = no sleep (full speed).
+sleep_ms_after_each = 3000
+
+[rate_limit]
+max_requests_per_minute = 10
+window_seconds = 60
